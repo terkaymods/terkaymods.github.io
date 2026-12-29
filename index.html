@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çınar'ın Modları</title>
+<style>
+body{margin:0;padding:20px;background:#111;color:white;font-family:Arial,sans-serif;text-align:center}
+summary{display:inline-block;margin:20px;padding:15px 40px;background:#3c8527;border-radius:10px;font-size:1.4rem;font-weight:bold}
+.mod{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid #3c8527;border-radius:10px;padding:12px;margin:10px auto;max-width:450px;text-align:left}
+.mod a{background:gold;color:black;padding:8px 14px;border-radius:8px;font-weight:bold;text-decoration:none}
+</style>
+</head>
+<body>
+<h1>ÇINAR'IN SİTESİ</h1>
+<p>Minecraft 1.21.11</p>
+<details>
+<summary>⛏️ Modlarım</summary>
+<div id="liste"></div>
+</details>
+
+<script>
+const mods = [
+["Bauloo Styles",1],
+["Chat Heads","chat-heads"],
+["Cloth Config API","cloth-config"],
+["Fabric API","fabric-api"],
+["Fabric Language Kotlin","fabric-language-kotlin"],
+["Fast Trading"],
+["Freecam","freecam"],
+["Freelook"],
+["Hero's Anchor Optimizer","5J1t3PV8"],
+["Just Enough Items","jei"],
+["libIPN","libipn"],
+["MaLiLib","malilib"],
+["Crystal Optimizer"],
+["MezzConfig"],
+["ModernFix","modernfix"],
+["Mouse Tweaks","mouse-tweaks"],
+["No Telemetry"],
+["No Chat Reports","no-chat-reports"],
+["Resourcify","resourcify"],
+["Safra"],
+["Shulker Box Tooltip","shulkerboxtooltip"],
+["Skin Restorer","skinrestorer"],
+["ukulib","ukulib"],
+["Uku's Armor HUD","ukus-armor-hud"],
+["Simple Voice Chat","simple-voice-chat"],
+["YetAnotherConfigLib","yacl"],
+["Zoomify","zoomify"]
+];
+
+for (const [ad, kod] of mods) {
+  const link = ad=="Bauloo Styles" ? "https://baulooprac.xyz" : kod
+    ? "https://modrinth.com/mod/" + kod
+    : "https://modrinth.com/mods?q=" + encodeURIComponent(ad);
+  document.getElementById("liste").innerHTML +=
+    `<div class="mod"><span>${ad}</span><a href="${link}" target="_blank">${kod ? "İndir" : "Ara"}</a></div>`;
+}
+</script>
+</body>
+</html>
