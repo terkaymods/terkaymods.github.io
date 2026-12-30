@@ -3,25 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Çınar'ın Modları</title>
+<title>Terkay'ın Mod Sitesi</title>
 <style>
-body{margin:0;padding:20px;background:#111;color:white;font-family:Arial,sans-serif;text-align:center}
-summary{display:inline-block;margin:20px;padding:15px 40px;background:#3c8527;border-radius:10px;font-size:1.4rem;font-weight:bold}
-.mod{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid #3c8527;border-radius:10px;padding:12px;margin:10px auto;max-width:450px;text-align:left}
-.mod a{background:gold;color:black;padding:8px 14px;border-radius:8px;font-weight:bold;text-decoration:none}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:20px 14px 50px;font-family:Arial,sans-serif;text-align:center;color:var(--yazi);background:var(--arka);background-attachment:fixed;transition:color .4s}
+body[data-tema="kar"]{--arka:linear-gradient(#0b1d3a,#2b5a87);--yazi:#fff;--kart:rgba(255,255,255,.12);--cizgi:rgba(255,255,255,.3);--v1:#38bdf8;--v2:#2563eb}
+body[data-tema="sonbahar"]{--arka:linear-gradient(#3b1608,#a4501c);--yazi:#fff4e0;--kart:rgba(0,0,0,.25);--cizgi:rgba(255,190,110,.4);--v1:#f59e0b;--v2:#c2410c}
+body[data-tema="beyaz"]{--arka:#f4f6fb;--yazi:#1b1f2a;--kart:#fff;--cizgi:#d9deea;--v1:#6366f1;--v2:#4338ca}
+body[data-tema="siyah"]{--arka:#08080a;--yazi:#f2f2f2;--kart:#17171c;--cizgi:#2e2e38;--v1:#22c55e;--v2:#15803d}
+canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:10}
+h1{margin:14px 0 4px;font-size:clamp(24px,8vw,40px);animation:suzul 3s ease-in-out infinite}
+.alt{margin:0 0 18px;opacity:.8}
+.temalar,.sosyal{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px}
+.tus,summary,.mod a{display:inline-block;border:0;border-radius:999px;font:bold 16px Arial,sans-serif;color:#fff;text-decoration:none;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.3);transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.tus:hover,summary:hover,.mod a:hover{transform:translateY(-3px);box-shadow:0 9px 20px rgba(0,0,0,.4)}
+.tus:active,summary:active,.mod a:active{transform:scale(.93)}
+.temalar .tus{padding:9px 15px;font-size:14px;background:var(--kart);color:var(--yazi);border:2px solid var(--cizgi)}
+.temalar .tus.secili{background:linear-gradient(135deg,var(--v1),var(--v2));color:#fff;border-color:transparent}
+.youtube{padding:12px 26px;background:linear-gradient(135deg,#ff4b4b,#c4001a)}
+.tiktok{padding:12px 26px;background:#000;border:2px solid #25f4ee!important;text-shadow:2px 0 #fe2c55,-2px 0 #25f4ee}
+summary{list-style:none;padding:16px 34px;font-size:20px;background:linear-gradient(135deg,var(--v1),var(--v2));margin-bottom:16px}
+summary::-webkit-details-marker{display:none}
+.mod{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:460px;margin:10px auto;padding:12px 16px;text-align:left;font-weight:bold;background:var(--kart);border:1px solid var(--cizgi);border-radius:18px}
+details[open] .mod{animation:gir .5s ease backwards}
+.mod a{padding:9px 20px;font-size:14px;background:linear-gradient(135deg,var(--v1),var(--v2))}
+.logo{width:26px;height:26px;margin-right:9px;vertical-align:middle;border-radius:6px}
+@keyframes gir{from{opacity:0;transform:translateY(20px) scale(.95)}}
+@keyframes suzul{50%{transform:translateY(-6px)}}
 </style>
 </head>
-<body>
-<h1>ÇINAR'IN SİTESİ</h1>
-<p>Minecraft 1.21.11</p>
+<body data-tema="kar">
+<canvas id="yagis"></canvas>
+
+<h1>TERKAY'IN MOD SİTESİ</h1>
+<p class="alt">Minecraft 1.21.11</p>
+
+<div class="temalar">
+<button class="tus" data-sec="kar">Kar</button>
+<button class="tus" data-sec="sonbahar">Sonbahar</button>
+<button class="tus" data-sec="beyaz">Beyaz</button>
+<button class="tus" data-sec="siyah">Siyah</button>
+</div>
+
+<div class="sosyal">
+<a class="tus youtube" href="https://youtube.com/@terkayisbestrg" target="_blank" rel="noopener"><img class="logo" onerror="this.remove()" src="https://www.google.com/s2/favicons?domain=youtube.com&sz=128" alt="">YouTube</a>
+<a class="tus tiktok" href="https://www.tiktok.com/@cnrsda1" target="_blank" rel="noopener"><img class="logo" onerror="this.remove()" src="https://www.google.com/s2/favicons?domain=tiktok.com&sz=128" alt="">TikTok</a>
+</div>
+
 <details>
-<summary>⛏️ Modlarım</summary>
+<summary><img class="logo" onerror="this.remove()" src="https://www.google.com/s2/favicons?domain=minecraft.net&sz=128" alt="">Terkay'ın Modları</summary>
 <div id="liste"></div>
 </details>
 
 <script>
 const mods = [
-["Bauloo Styles",1],
+["Bauloo Styles","https://baulooprac.xyz"],
 ["Chat Heads","chat-heads"],
 ["Cloth Config API","cloth-config"],
 ["Fabric API","fabric-api"],
@@ -50,13 +86,51 @@ const mods = [
 ["Zoomify","zoomify"]
 ];
 
-for (const [ad, kod] of mods) {
-  const link = ad=="Bauloo Styles" ? "https://baulooprac.xyz" : kod
-    ? "https://modrinth.com/mod/" + kod
-    : "https://modrinth.com/mods?q=" + encodeURIComponent(ad);
+mods.forEach(([ad, kod], i) => {
+  const link = !kod ? "https://modrinth.com/mods?q=" + encodeURIComponent(ad)
+    : kod.startsWith("https://") ? kod : "https://modrinth.com/mod/" + kod;
   document.getElementById("liste").innerHTML +=
-    `<div class="mod"><span>${ad}</span><a href="${link}" target="_blank">${kod ? "İndir" : "Ara"}</a></div>`;
+    `<div class="mod" style="animation-delay:${i * 40}ms"><span>${ad}</span><a href="${link}" target="_blank" rel="noopener">${kod ? "İndir" : "Ara"}</a></div>`;
+});
+
+const c = document.getElementById("yagis"), x = c.getContext("2d");
+function boyut(){ c.width = innerWidth; c.height = innerHeight; }
+addEventListener("resize", boyut); boyut();
+const taneler = Array.from({length:90}, () => ({x:Math.random(), y:Math.random(), r:1+Math.random()*3, f:Math.random()*6}));
+const yapraklar = ["#f59e0b","#dc2626","#b45309"];
+let tema = "kar";
+
+function ciz(t){
+  x.clearRect(0, 0, c.width, c.height);
+  taneler.forEach((k, i) => {
+    if (tema !== "kar" && !(tema === "sonbahar" && i < 30)) return;
+    k.y = (k.y + k.r * 0.0006) % 1;
+    const px = k.x * c.width + Math.sin(t / 1000 + k.f) * 20, py = k.y * (c.height + 40) - 20;
+    if (tema === "kar") {
+      x.fillStyle = "rgba(255,255,255,.9)";
+      x.beginPath(); x.arc(px, py, k.r, 0, 7); x.fill();
+    } else {
+      x.save(); x.translate(px, py); x.rotate(Math.sin(t / 700 + k.f));
+      const b = 6 + k.r * 2;
+      x.fillStyle = yapraklar[i % 3];
+      x.beginPath(); x.moveTo(-b, 0); x.quadraticCurveTo(0, -b, b, 0); x.quadraticCurveTo(0, b, -b, 0); x.fill();
+      x.strokeStyle = "#5a2d0c"; x.beginPath(); x.moveTo(-b - 4, 0); x.lineTo(b * .6, 0); x.stroke(); x.restore();
+    }
+  });
+  requestAnimationFrame(ciz);
 }
+requestAnimationFrame(ciz);
+
+function temaSec(ad){
+  tema = ad;
+  document.body.dataset.tema = ad;
+  document.querySelectorAll("[data-sec]").forEach(b => b.classList.toggle("secili", b.dataset.sec === ad));
+  try { localStorage.setItem("tema", ad); } catch (e) {}
+}
+document.querySelectorAll("[data-sec]").forEach(b => b.onclick = () => temaSec(b.dataset.sec));
+let kayitli = "kar";
+try { kayitli = localStorage.getItem("tema") || "kar"; } catch (e) {}
+temaSec(kayitli);
 </script>
 </body>
 </html>
